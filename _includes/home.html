@@ -58,7 +58,7 @@
     <div class="section__head">
       <span class="eyebrow">{{ t.latest.eyebrow }}</span>
       <h2>{{ t.latest.title }}</h2>
-      <p>{{ t.latest.text }}</p>
+      {% if t.latest.text %}<p>{{ t.latest.text }}</p>{% endif %}
     </div>
 
     {%- assign mine = site.posts | where: 'lang', L -%}

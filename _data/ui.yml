@@ -46,7 +46,6 @@ es:
   latest:
     eyebrow: "Casos publicados"
     title: "Writeups recientes"
-    text: "Vulnerabilidades reales, reportadas por canales oficiales y publicadas con permiso. Lo que importa no es el payload: es la suposición del desarrollador que lo hizo posible."
     view_all: "Ver todos los writeups"
     empty: "Todavía no hay writeups publicados."
 
@@ -140,7 +139,6 @@ en:
   latest:
     eyebrow: "Published cases"
     title: "Recent writeups"
-    text: "Real vulnerabilities, reported through official channels and published with permission. What matters is not the payload: it is the developer assumption that made it possible."
     view_all: "See all writeups"
     empty: "No writeups published yet."
 

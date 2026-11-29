@@ -29,13 +29,25 @@ PUERTO = int(os.environ.get("PANEL_PUERTO", "8099"))
 PUERTO_JEKYLL = int(os.environ.get("JEKYLL_PUERTO", "4100"))
 TOKEN = os.environ.get("PANEL_TOKEN") or secrets.token_urlsafe(24)
 
-# Identificadores que nunca deben acabar publicados. Se comprueba antes de cada
-# publicación; la lista vive aquí para poder ampliarla sin tocar el resto.
-PROHIBIDOS = [
-    "cyberghost", "ezviz", "hikvision", "isrm", "scm-aichat", "zhangzhiwei",
-    "7c5cfe68", "privateinternetaccess", "decathlon", "ezviz7", "ezvizlife",
-    "hicloudcam", "cyberghostvpn", "dktappmobile", "openvpn",
-]
+# Identificadores que nunca deben acabar publicados. La lista son los nombres
+# REALES de los productos, asi que no puede vivir aqui: este fichero esta en un
+# repositorio publico y publicarla deshace el anonimato de todos los writeups.
+# Vive en `_admin/prohibidos.txt`, que esta en .gitignore.
+LISTA_PROHIBIDOS = Path(__file__).resolve().parent / "prohibidos.txt"
+
+
+def cargar_prohibidos():
+    """Lee la lista del fichero. Si no esta, FALLA CERRADO: sin lista no se publica.
+
+    Devolver una lista vacia dejaria pasar la comprobacion sin avisar, que es
+    justo el fallo que la comprobacion existe para evitar.
+    """
+    if not LISTA_PROHIBIDOS.exists():
+        raise FileNotFoundError(
+            f"falta {LISTA_PROHIBIDOS}: sin la lista de identificadores no se publica"
+        )
+    return [l.strip().lower() for l in LISTA_PROHIBIDOS.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.lstrip().startswith("#")]
 
 CAMPOS_ESCALARES = [
     "title", "summary", "date", "severity", "cvss", "cvss_vector", "cwe",
@@ -193,8 +205,14 @@ def accion_publicar(mensaje):
         return cod == 0 or not fatal
 
     # 1 · ningún identificador real en lo que se publica
+    try:
+        prohibidos = cargar_prohibidos()
+    except FileNotFoundError as e:
+        pasos.append({"paso": "Sin identificadores reales", "ok": False, "salida": str(e)})
+        return {"ok": False, "pasos": pasos}
+
     encontrados = []
-    for t in PROHIBIDOS:
+    for t in prohibidos:
         cod, out = correr(["grep", "-ril", t, "_posts"])
         if cod == 0 and out.strip():
             encontrados.append(f"{t}: {out.strip().splitlines()[0]}")

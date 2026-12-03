@@ -1,6 +1,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1f44">
+
+{%- comment -%}
+  GitHub Pages no deja poner cabeceras de respuesta, asi que lo que se puede
+  fijar va por <meta>. El sitio no tiene formularios ni entrada de usuario, asi
+  que esto no arregla un agujero: acota lo que podria hacer un script inyectado.
+
+  'unsafe-inline' hace falta de verdad: cada pagina lleva el script que aplica el
+  tema antes de pintar y un bloque ld+json del plugin de SEO, y el ld+json cambia
+  en cada pagina, asi que no se puede fijar por hash. Aun con eso, script-src
+  'self' bloquea cargar JS de cualquier dominio de fuera, que es el vector que
+  importa.
+
+  frame-ancestors NO se pone aqui: la especificacion dice que se ignora en <meta>.
+  Contra clickjacking haria falta cabecera de respuesta, y Pages no la da.
+{%- endcomment -%}
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline';
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  font-src 'self' https://fonts.gstatic.com;
+  img-src 'self';
+  connect-src 'self';
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 {%- comment -%}
   El favicon es la cabeza del logo, no el cuadro entero: a 16 px la pintura
   completa es un borron marron. Se dan los dos tamanos porque el navegador

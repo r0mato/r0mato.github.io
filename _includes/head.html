@@ -19,8 +19,8 @@
 <meta http-equiv="Content-Security-Policy" content="
   default-src 'self';
   script-src 'self' 'unsafe-inline';
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
   img-src 'self';
   connect-src 'self';
   object-src 'none';
@@ -40,9 +40,15 @@
 
 {% seo %}
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+{%- comment -%}
+  Tipografias propias: antes esto eran dos peticiones a Google en cada carga, y
+  Google veia la IP de cada lector. Los .woff2 estan en assets/fonts/ y el CSS lo
+  regenera `python3 _admin/fuentes.py`. Van precargados porque el navegador no los
+  descubre hasta parsear el CSS, y sin preload eso retrasa el primer texto.
+{%- endcomment -%}
+<link rel="preload" href="{{ '/assets/fonts/inter-400-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-400-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/fuentes.css' | relative_url }}">
 {%- comment -%} ?v= cambia en cada build: evita que el navegador sirva CSS viejo {%- endcomment -%}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 

@@ -441,9 +441,18 @@ def guardar_config(d):
         if k not in ("name", "full_name", "role", "location", "email", "yeswehack", "linkedin"):
             continue
         v = str(v).replace('"', '')
-        if re.search(rf"^(\s+){k}:\s*.*$", texto, re.M):
-            texto = re.sub(rf"^(\s+){k}:\s*.*$", lambda m, k=k, v=v: f'{m.group(1)}{k}: "{v}"',
-                           texto, count=1, flags=re.M)
+        # Se reescribe SOLO el valor. Antes se reescribia la linea entera, y eso
+        # se llevaba por delante el comentario del final y la alineacion: el
+        # fichero se documenta en sus propios comentarios y se perdian al guardar
+        # desde el panel.
+        patron = rf"^(\s+{k}:[ \t]*)(\"[^\"]*\"|'[^']*'|[^#\n]*?)([ \t]*)(#.*)?$"
+
+        def sustituir(m, v=v):
+            cola = (m.group(3) or "") + (m.group(4) or "")
+            return f'{m.group(1)}"{v}"{cola}'
+
+        if re.search(patron, texto, re.M):
+            texto = re.sub(patron, sustituir, texto, count=1, flags=re.M)
     stats = d.get("stats")
     if stats:
         bloque = "stats:\n"

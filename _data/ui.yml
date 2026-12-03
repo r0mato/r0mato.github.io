@@ -52,9 +52,6 @@ es:
   archive:
     eyebrow: "Archivo"
     title: "Writeups"
-    one: "caso publicado."
-    many: "casos publicados."
-    lede_tail: "Todos reportados por canales oficiales y publicados con permiso. El estado de cada uno —corregido, reportado o informativo— aparece en su ficha."
     search: "Buscar por título, clase o etiqueta…"
     all_sev: "Todas"
     all_class: "Toda clase"
@@ -145,9 +142,6 @@ en:
   archive:
     eyebrow: "Archive"
     title: "Writeups"
-    one: "published case."
-    many: "published cases."
-    lede_tail: "All reported through official channels and published with permission. Each one's status — fixed, reported or informational — is shown on its page."
     search: "Search by title, class or tag…"
     all_sev: "All"
     all_class: "All classes"

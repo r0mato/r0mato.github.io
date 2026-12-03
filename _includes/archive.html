@@ -10,11 +10,6 @@
   {% if mine.size == 0 %}
     <p class="lede">{{ t.archive.sin_traducir }}</p>
     <p style="margin-top:22px"><a class="btn btn--primary" href="{{ otro | relative_url }}">{{ t.archive.sin_traducir_cta }}</a></p>
-  {% else %}
-    <p class="lede">
-      {{ mine.size }} {% if mine.size == 1 %}{{ t.archive.one }}{% else %}{{ t.archive.many }}{% endif %}
-      {{ t.archive.lede_tail }}
-    </p>
   {% endif %}
 </div>
 

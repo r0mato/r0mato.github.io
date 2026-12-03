@@ -5,6 +5,10 @@
 > exigen alcance declarado antes de cualquier operación de red, incluido `127.0.0.1`.
 
 ## Datos
+- `caza: no` — declaración que leen los hooks. Este SCOPE.md existe para
+  `scope-guard*`, no porque haya un objetivo. Sin esta línea, `no-parar.py` trata la
+  carpeta como programa de bug bounty y exige la pasada de Mythos sobre un log que
+  son peticiones al sitio propio.
 - Tipo: desarrollo de sitio estático (Jekyll / GitHub Pages)
 - Propietario del activo: el propio usuario (cuenta GitHub `r0mato`)
 - Autorización: implícita y total — activo propio

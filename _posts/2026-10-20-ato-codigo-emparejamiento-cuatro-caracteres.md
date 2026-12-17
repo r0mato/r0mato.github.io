@@ -117,7 +117,7 @@ Ese token es equivalente a la contraseña: quien lo tiene puede cambiarla. Un ap
 vinculado no debería poder leerlo; son dos niveles de confianza distintos.
 
 Lo comprobé con el control que le da sentido: antes de pedir una recuperación el campo
-venía vacío; después de pedirla desde el formulario público —solo con un correo— la misma
+venía vacío; después de pedirla desde el formulario público, solo con un correo, la misma
 lectura devolvía el token real. Y la cadena se cierra sola:
 
 ```http
@@ -164,6 +164,6 @@ entrado» con «tengo un televisor de más».
 el servicio**, con una sola acción de la víctima: teclear cuatro caracteres en una pantalla
 que no le dice qué está autorizando. El atacante obtiene el correo, una credencial
 permanente de dispositivo y la capacidad de cambiar la contraseña. El propietario legítimo
-queda fuera de una cuenta cuya contraseña él nunca cambió, y el consejo habitual —cambiarla
-de nuevo— no expulsa al atacante.
+queda fuera de una cuenta cuya contraseña él nunca cambió, y el consejo habitual, cambiarla
+de nuevo, no expulsa al atacante.
 </div>

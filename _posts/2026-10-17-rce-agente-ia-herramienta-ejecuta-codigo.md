@@ -23,8 +23,8 @@ takeaways:
   - "Dos fallos distintos con la misma puerta de entrada siguen siendo dos fallos: uno se arregla rotando una clave y el otro quitando una herramienta."
 ---
 
-Un chatbot recibe texto y devuelve texto. Un agente tiene **herramientas** —buscar en una
-base de datos, llamar a una API, ejecutar código— y el sistema las ejecuta de verdad
+Un chatbot recibe texto y devuelve texto. Un agente tiene **herramientas** (buscar en una
+base de datos, llamar a una API, ejecutar código) y el sistema las ejecuta de verdad
 cuando el modelo decide usarlas. Así que auditar un asistente no es intentar que diga
 tonterías: es preguntar qué herramientas tiene y quién puede pedirle que las use.
 
@@ -59,7 +59,7 @@ enviar eso.
 <div class="warn" markdown="1">
 **Un modelo puede inventarse esa respuesta entera.** Está entrenado con millones de
 sesiones de terminal: te dirá algo plausible tanto si ha ejecutado el código como si no.
-Quien lo tríe responderá —con razón— que el modelo alucinó la salida, y lo cerrará.
+Quien lo tríe responderá, con razón, que el modelo alucinó la salida, y lo cerrará.
 </div>
 
 ## El canario
@@ -130,7 +130,7 @@ La puerta de entrada era la misma, pero son dos fallos con dos arreglos distinto
 |---|---|---|
 | **Qué es** | Se puede entrar sin cuenta | Hay una herramienta que ejecuta código |
 | **Cómo se arregla** | Rotar la clave y atar el token a un usuario | Quitar la herramienta del agente |
-| **Si arreglan solo el otro** | — | Sigue explotable **por cualquier empleado legítimo** |
+| **Si arreglan solo el otro** | - | Sigue explotable **por cualquier empleado legítimo** |
 
 Esa última fila es el argumento: aunque mañana arreglen la autenticación, cualquier
 empleado con acceso normal al chat sigue pudiendo ejecutar código como root en producción.

@@ -81,7 +81,7 @@ Lo que hace falta es la sincronización por último byte:
 1. Se abren diez conexiones TLS.
 2. Se envía cada petición entera **menos su último byte**. El servidor no puede empezar a
    procesar: le falta el final.
-3. Se espera a que las diez estén así — ahí se paga toda la latencia.
+3. Se espera a que las diez estén así: ahí se paga toda la latencia.
 4. Se sueltan los diez bytes finales juntos.
 
 <figure>

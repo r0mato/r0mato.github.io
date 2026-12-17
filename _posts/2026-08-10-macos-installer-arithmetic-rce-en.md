@@ -55,7 +55,7 @@ ls /tmp/gotcha            # the file exists
 <div class="warn" markdown="1">
 **Quoting does not protect you here.** `echo $(( "$number" + 1 ))` runs just the same:
 quoting stops the shell splitting the variable, not evaluating it. Same with
-`[[ "$x" -ge 10 ]]`. With a single bracket — POSIX `test` — it does not happen: you get
+`[[ "$x" -ge 10 ]]`. With a single bracket (POSIX `test`) it does not happen: you get
 "integer expression expected" and nothing runs.
 </div>
 

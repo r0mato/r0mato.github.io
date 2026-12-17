@@ -24,8 +24,8 @@ takeaways:
   - "Two different bugs sharing one entrance are still two bugs: one is fixed by rotating a key, the other by removing a tool."
 ---
 
-A chatbot takes text and returns text. An agent has **tools** — query a database, call an
-API, run code — and the system actually executes them when the model decides to use one. So
+A chatbot takes text and returns text. An agent has **tools** (query a database, call an
+API, run code) and the system actually executes them when the model decides to use one. So
 auditing an assistant is not trying to make it say silly things: it is asking what tools it
 has and who can ask it to use them.
 
@@ -60,7 +60,7 @@ and send that in.
 <div class="warn" markdown="1">
 **A model can invent that answer entirely.** It was trained on millions of terminal
 sessions: it will tell you something plausible whether or not it ran the code. Whoever
-triages it will reply — rightly — that the model hallucinated the output, and close it.
+triages it will reply, and rightly, that the model hallucinated the output, and close it.
 </div>
 
 ## The canary
@@ -131,7 +131,7 @@ The way in was the same, but these are two bugs with two different fixes:
 |---|---|---|
 | **What it is** | You can get in with no account | There is a tool that runs code |
 | **How it is fixed** | Rotate the key, bind the token to a user | Remove the tool from the agent |
-| **If only the other is fixed** | — | Still exploitable **by any legitimate employee** |
+| **If only the other is fixed** | - | Still exploitable **by any legitimate employee** |
 
 That last row is the argument: even if they fix authentication tomorrow, any employee with
 normal chat access can still run code as root in production.

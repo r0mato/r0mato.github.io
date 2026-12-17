@@ -21,7 +21,7 @@ takeaways:
   - "A pairing code that is not bound to whoever requested it is a bearer cheque."
   - "If a screen asks you to confirm something, it has to tell you **what**. \"Authorise this device?\" with no name, type or location is not informed consent."
   - "The password recovery token is equivalent to the password. It should not be readable from a device credential."
-  - "If changing the password does not evict the attacker, the incident is not closed — it only looks closed."
+  - "If changing the password does not evict the attacker, the incident is not closed: it only looks closed."
 ---
 
 There is not one broken line of code here: everything works as written. What is wrong is
@@ -119,8 +119,8 @@ That token is equivalent to the password: whoever holds it can change it. A pair
 should not be able to read it; those are two different levels of trust.
 
 I verified it with the control that gives it meaning: before requesting a recovery the
-field came back empty; after requesting one from the public form — with just an email
-address — the same read returned the real token. And the chain closes itself:
+field came back empty; after requesting one from the public form, with just an email
+address, the same read returned the real token. And the chain closes itself:
 
 ```http
 POST /api/recover/puk          ← redeem the token that was read
@@ -165,6 +165,6 @@ got into my account" with "there is one television too many in here".
 service**, with a single action from the victim: typing four characters on a screen that
 does not tell them what they are authorising. The attacker obtains the email address, a
 permanent device credential and the ability to change the password. The legitimate owner is
-locked out of an account whose password they never changed, and the standard advice —
-change it again — does not expel the attacker.
+locked out of an account whose password they never changed, and the standard advice,
+change it again, does not expel the attacker.
 </div>

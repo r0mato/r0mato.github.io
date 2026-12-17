@@ -54,7 +54,7 @@ An AES-256 key served to anyone who opens the site.
 ## What it was for
 
 A leaked key is worth nothing by itself; what it opens is worth something. Plenty of keys
-are public by design — Firebase, payment gateways, map tiles — and reporting those earns
+are public by design (Firebase, payment gateways, map tiles) and reporting those earns
 you an informational. So I followed the function.
 
 ```javascript
@@ -140,7 +140,7 @@ X-Authorization: <my minted token>
 <figure>
   <img src="{{ '/assets/img/writeups/clave-aes-bundle-js/04-datos-de-otro.png' | relative_url }}"
        alt="Request with the minted token and another employee's name in the body. The response returns conversations whose userId is that same employee, and the search counts 300 matches">
-  <figcaption>Just write someone else's name in the body. The response brings their conversations — the <code>userId</code> is theirs, not mine — and the search counts <strong>300</strong>. The real username is covered; it is a person.</figcaption>
+  <figcaption>Just write someone else's name in the body. The response brings their conversations (the <code>userId</code> is theirs, not mine) and the search counts <strong>300</strong>. The real username is covered; it is a person.</figcaption>
 </figure>
 
 The token does not say who I am, and the API, instead of deriving that from it, lets me
@@ -168,9 +168,9 @@ authentication. I reported it redacted, without using it.
 ## Impact
 
 <div class="impact" markdown="1">
-Anyone with a browser could mint a valid pass — the key sat in a file served to the
-internet — and use it to **read any employee's conversations** by naming their username in
-the request body. No account, no password, and nobody granting them anything.
+Anyone with a browser could mint a valid pass, because the key sat in a file served to
+the internet, and use it to **read any employee's conversations** by naming their
+username in the request body. No account, no password, and nobody granting them anything.
 
 This is not metadata: it is the full messages, their attachments and the files people had
 uploaded to the internal assistant. On a corporate portal that means private

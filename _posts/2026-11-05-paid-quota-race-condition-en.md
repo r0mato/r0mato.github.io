@@ -82,7 +82,7 @@ What you need is last-byte synchronisation:
 1. Open ten TLS connections.
 2. Send each request in full **minus its final byte**. The server cannot start processing:
    the end is missing.
-3. Wait until all ten are in that state — that is where all the latency is paid.
+3. Wait until all ten are in that state: that is where all the latency is paid.
 4. Release the ten final bytes together.
 
 <figure>
@@ -143,7 +143,7 @@ with its own client credential.
 <figure>
   <img src="{{ '/assets/img/writeups/race-cupo-dispositivos/03-contador-2-de-1.png' | relative_url }}"
        alt="Server response with two fields boxed in red: activateddevices with value 2 and max_devices with value 1">
-  <figcaption>Not my inference — the server says it. <code>activateddevices: 2</code> against <code>max_devices: 1</code>.</figcaption>
+  <figcaption>Not my inference: the server says it. <code>activateddevices: 2</code> against <code>max_devices: 1</code>.</figcaption>
 </figure>
 
 ## Where I stopped

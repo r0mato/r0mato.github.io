@@ -54,7 +54,7 @@ ls /tmp/me-han-colado     # el fichero existe
 <div class="warn" markdown="1">
 **Las comillas no protegen aquí.** `echo $(( "$numero" + 1 ))` se ejecuta igual:
 entrecomillar evita que el shell parta la variable, no que la evalúe. Lo mismo con
-`[[ "$x" -ge 10 ]]`. Con corchete simple —el `test` de POSIX— no pasa: da «se esperaba un
+`[[ "$x" -ge 10 ]]`. Con corchete simple (el `test` de POSIX) no pasa: da «se esperaba un
 entero» y no ejecuta nada.
 </div>
 

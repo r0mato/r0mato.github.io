@@ -23,13 +23,13 @@ tags:        [idor, bola, api, multi-tenant, autorizacion, cabeceras]
 takeaways:
   - "Si un servicio interno acepta el tenant por cabecera, el borde no está autorizando: solo está autenticando."
   - "Las cabeceras `X-*` propietarias que aparecen en los bundles JavaScript son la mejor pista de autorización rota que existe."
-  - "El control negativo —la misma petición *sin* la cabecera— es lo que convierte «he visto un 200» en un reporte defendible."
+  - "El control negativo (la misma petición *sin* la cabecera) es lo que convierte «he visto un 200» en un reporte defendible."
 ---
 
 Durante la revisión de una plataforma SaaS de facturación con arquitectura multi-tenant
 encontré un fallo de autorización a nivel de objeto que permitía a cualquier usuario
 registrado leer los datos financieros completos de cualquier otra organización de la
-plataforma. El vector no era un identificador en la URL —eso estaba bien controlado— sino
+plataforma. El vector no era un identificador en la URL, que estaba bien controlado, sino
 una **cabecera HTTP propietaria que el cliente podía escribir libremente**.
 
 El fallo se reportó por el canal del programa, se corrigió en nueve días y se publica aquí
@@ -41,7 +41,7 @@ El panel web cargaba sus datos a través de una API versionada en `/api/v2/`. Al
 bundle principal de la aplicación encontré el cliente HTTP que la propia web usa:
 
 ```javascript
-// app.4f1c9d.chunk.js — interceptor de peticiones (reformateado)
+// app.4f1c9d.chunk.js: interceptor de peticiones (reformateado)
 instance.interceptors.request.use((config) => {
   config.headers["Authorization"] = `Bearer ${session.accessToken}`;
   config.headers["X-Org-Context"]  = store.getState().org.activeId;   // ← esto
@@ -52,8 +52,8 @@ instance.interceptors.request.use((config) => {
 Dos cosas llamaron la atención a la vez:
 
 1. El identificador de organización viaja **en una cabecera**, no derivado del token.
-2. Su valor sale del estado del cliente (`store`), es decir, de algo que el navegador —y por
-   tanto el atacante— controla por completo.
+2. Su valor sale del estado del cliente (`store`), es decir, de algo que el navegador, y por
+   tanto el atacante, controla por completo.
 
 Una cabecera `X-*` que transporta un identificador de tenant es, en mi experiencia, la señal
 de autorización rota con mejor relación coste/beneficio que existe. No prueba nada por sí
@@ -74,8 +74,8 @@ propias** en el entorno de producción usando correos míos:
 
 | Cuenta | Organización | Rol | Uso |
 |---|---|---|---|
-| `canario-a@…` | `4417` — *Lab Alpha* | Miembro | Origen del ataque |
-| `canario-b@…` | `8831` — *Lab Bravo* | Propietario | Objetivo, con datos sembrados por mí |
+| `canario-a@…` | `4417` (*Lab Alpha*) | Miembro | Origen del ataque |
+| `canario-b@…` | `8831` (*Lab Bravo*) | Propietario | Objetivo, con datos sembrados por mí |
 
 En `Lab Bravo` creé dos facturas con importes y un IBAN inventados reconocibles. De esta
 forma, cualquier dato que apareciera en la respuesta de la cuenta A sería trazable a mi
@@ -189,8 +189,8 @@ El hueco está entre dos suposiciones que nunca se escribieron en el mismo sitio
   organización que la acompaña ya viene validado por el borde.
 
 Ninguno de los dos compara el tenant solicitado con las pertenencias reales del usuario que
-firma el token. La cabecera existía para una razón legítima —un usuario puede pertenecer a
-varias organizaciones y conmutar entre ellas— pero se implementó como *dato de entrada* en
+firma el token. La cabecera existía para una razón legítima (un usuario puede pertenecer a
+varias organizaciones y conmutar entre ellas), pero se implementó como *dato de entrada* en
 lugar de como *preferencia a validar*.
 
 ## Remediación

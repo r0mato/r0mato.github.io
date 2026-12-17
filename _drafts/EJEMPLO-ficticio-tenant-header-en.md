@@ -21,13 +21,13 @@ tags:        [idor, bola, api, multi-tenant, authorization, headers]
 takeaways:
   - "If an internal service accepts the tenant from a header, the edge is not authorising: it is only authenticating."
   - "Proprietary `X-*` headers that show up in JavaScript bundles are the best broken-authorisation lead there is."
-  - "The negative control — the same request *without* the header — is what turns \"I saw a 200\" into a defensible report."
+  - "The negative control (the same request *without* the header) is what turns \"I saw a 200\" into a defensible report."
 ---
 
 While reviewing a multi-tenant SaaS billing platform I found an object-level authorisation
 flaw that let any registered user read the complete financial records of any other
-organisation on the platform. The vector was not an identifier in the URL — that part was
-properly controlled — but **a proprietary HTTP header the client could write freely**.
+organisation on the platform. The vector was not an identifier in the URL, which was
+properly controlled, but **a proprietary HTTP header the client could write freely**.
 
 The issue was reported through the program's channel, fixed in nine days, and is published
 here with their authorisation, with every identifier replaced by lab values.
@@ -38,7 +38,7 @@ The web panel loaded its data through an API versioned under `/api/v2/`. Reading
 application's main bundle, I found the HTTP client the site itself uses:
 
 ```javascript
-// app.4f1c9d.chunk.js — request interceptor (reformatted)
+// app.4f1c9d.chunk.js: request interceptor (reformatted)
 instance.interceptors.request.use((config) => {
   config.headers["Authorization"] = `Bearer ${session.accessToken}`;
   config.headers["X-Org-Context"]  = store.getState().org.activeId;   // ← this
@@ -49,7 +49,7 @@ instance.interceptors.request.use((config) => {
 Two things stood out at once:
 
 1. The organisation identifier travels **in a header**, not derived from the token.
-2. Its value comes from client state (`store`) — something the browser, and therefore the
+2. Its value comes from client state (`store`), something the browser, and therefore the
    attacker, fully controls.
 
 An `X-*` header carrying a tenant identifier is, in my experience, the broken-authorisation
@@ -71,8 +71,8 @@ my own** in production using my own email addresses:
 
 | Account | Organisation | Role | Use |
 |---|---|---|---|
-| `canary-a@…` | `4417` — *Lab Alpha* | Member | Attack origin |
-| `canary-b@…` | `8831` — *Lab Bravo* | Owner | Target, with data I seeded |
+| `canary-a@…` | `4417` (*Lab Alpha*) | Member | Attack origin |
+| `canary-b@…` | `8831` (*Lab Bravo*) | Owner | Target, with data I seeded |
 
 In `Lab Bravo` I created two invoices with made-up but recognisable amounts and an IBAN.
 That way, any data appearing in account A's response was traceable to my own lab and not to
@@ -184,8 +184,8 @@ The gap sits between two assumptions that were never written down in the same pl
   travelling with it was already validated at the edge.
 
 Neither compares the requested tenant against the real memberships of the user signing the
-token. The header existed for a legitimate reason — a user can belong to several
-organisations and switch between them — but it was implemented as *input data* instead of
+token. The header existed for a legitimate reason (a user can belong to several
+organisations and switch between them), but it was implemented as *input data* instead of
 as *a preference to validate*.
 
 ## Remediation

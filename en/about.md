@@ -5,7 +5,7 @@ lang: en
 alt_url: /sobre-mi/
 title: "About"
 eyebrow: "Profile"
-lede: "21 years old, from Málaga, and eager to learn bug bounty. This blog is my writeup notebook: what I try, what I get wrong and what I learn — no hype, and with ethics."
+lede: "21 years old, from Málaga, and eager to learn bug bounty. This blog is my writeup notebook: what I try, what I get wrong and what I learn, without hype and with ethics."
 description: "Who is behind r0mato: from a game controller at the age of two to the first RCEs in bug bounty, told without the expert pose."
 image: /assets/img/brand/r0mato-perfil.jpg
 ---
@@ -27,7 +27,7 @@ changed. I started to see that video games, the way I was living them, were a wa
 time, and I decided to get serious. I enrolled in the ASIR higher vocational degree at
 Cesur, and that is where cybersecurity appeared in my life for the first time. It caught my
 attention, yes, but I saw it from a distance. One of those things you like but feel are not
-for you — not yet.
+for you. Not yet.
 
 ## The moment I did not know where to go
 
@@ -61,7 +61,7 @@ within a week I ran into my first bug: an RCE. A *Remote Code Execution*. My fir
 finding was a vulnerability that, on paper, takes many people years to find. I had been at
 this for no time at all. After that I thought another one would come soon, but reality said
 otherwise: it did not. A month went by. And then, a month later, I found another
-vulnerability — another RCE.
+vulnerability. Another RCE.
 
 It still strikes me as curious. My first two accepted vulnerabilities were something as
 complicated as an RCE. I do not tell it as a medal, but as a lesson: in this world you do
@@ -90,7 +90,7 @@ me up every day when I sit down to study.
 It has not all been certifications and courses. Two things gave me the motivation I needed
 at exactly the right moment.
 
-The first: the rewards. Getting paid for a finding is not only about the money — it is
+The first: the rewards. Getting paid for a finding is not only about the money: it is
 confirmation that the hours you are putting in are bearing fruit.
 
 The second, and the most important to me: I was the only success story, out of more than

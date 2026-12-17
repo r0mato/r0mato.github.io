@@ -1,6 +1,6 @@
 ---
 title:       "One-click account takeover: the SSO open redirect handed over the session ticket"
-summary:     "An SSO `host` parameter accepted foreign domains if you stuck a slash in the right place. What went to the attacker's domain was not the user — it was their session ticket. One click and the account changes hands."
+summary:     "An SSO `host` parameter accepted foreign domains if you stuck a slash in the right place. What went to the attacker's domain was not the user: it was their session ticket. One click and the account changes hands."
 date:        2026-10-18 12:05:00 +0100
 lang:        en
 ref:         open-redirect-sso-ticket
@@ -37,7 +37,7 @@ code. Good news: there is a check, and a check can be studied.
 ## What rule it applied
 
 The most common way to validate a domain, and the most broken, is to ask whether the string
-ends in `.brand.com` or — worse — whether it contains it. It fails because a URL is not a
+ends in `.brand.com` or, worse, whether it contains it. It fails because a URL is not a
 string: the browser decides the destination from whatever comes **before the first slash**.
 
 | Parameter value | What the check sees | Where the browser lands |
@@ -83,10 +83,10 @@ The attacker owns that server, so they read it in their own access log.
 
 ## One click
 
-If the victim already has a session open — the normal case — no login screen appears at
-all: the SSO sees the cookies, takes the identity as given and issues the ticket straight
-away. One click on a link whose visible domain is the vendor's, no password typed, nothing
-that looks wrong.
+If the victim already has a session open, which is the normal case, no login screen
+appears at all: the SSO sees the cookies, takes the identity as given and issues the
+ticket straight away. One click on a link whose visible domain is the vendor's, no
+password typed, nothing that looks wrong.
 
 <figure>
   <img src="{{ '/assets/img/writeups/open-redirect-sso/03-cadena-en.svg' | relative_url }}"
@@ -110,7 +110,7 @@ set-cookie: SESSION_ID=...;  USER_ID=...;  USERNAME=...
 
 The ticket alone produced the victim's session. To show what it opens I made a single read,
 the user's own profile, and it returned their personal data in the clear, full email address
-included — while the interface shows it masked. That is where I stopped.
+included, while the interface shows it masked. That is where I stopped.
 
 ## A bonus
 

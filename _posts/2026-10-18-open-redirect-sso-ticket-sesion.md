@@ -36,7 +36,7 @@ noticia: hay un control, y un control se puede estudiar.
 ## Qué regla aplicaba
 
 La forma más común de validar un dominio, y la más rota, es preguntar si el texto termina
-en `.marca.com` o —peor— si lo contiene. Falla porque una URL no es una cadena: el
+en `.marca.com` o, peor, si lo contiene. Falla porque una URL no es una cadena: el
 navegador decide el destino con lo que hay **antes de la primera barra**.
 
 | Valor del parámetro | Lo que ve la comprobación | Dónde acaba el navegador |
@@ -82,10 +82,10 @@ El atacante controla ese servidor, así que lo lee en su propio registro de acce
 
 ## Un clic
 
-Si la víctima ya tiene la sesión abierta —el caso normal— no aparece ninguna pantalla de
-login: el SSO ve las cookies, da por buena la identidad y emite el ticket directamente. Un
-clic en un enlace cuyo dominio visible es el del fabricante, sin escribir contraseña y sin
-ver nada raro.
+Si la víctima ya tiene la sesión abierta, que es el caso normal, no aparece ninguna
+pantalla de login: el SSO ve las cookies, da por buena la identidad y emite el ticket
+directamente. Un clic en un enlace cuyo dominio visible es el del fabricante, sin
+escribir contraseña y sin ver nada raro.
 
 <figure>
   <img src="{{ '/assets/img/writeups/open-redirect-sso/03-cadena.svg' | relative_url }}"
@@ -109,7 +109,7 @@ set-cookie: SESSION_ID=...;  USER_ID=...;  USERNAME=...
 
 El ticket por sí solo produjo la sesión de la víctima. Para demostrar qué abre hice una
 única lectura, el perfil del propio usuario, y devolvió sus datos personales en claro,
-incluido el correo completo — mientras la interfaz lo enseña enmascarado. Ahí paré.
+incluido el correo completo, mientras la interfaz lo enseña enmascarado. Ahí paré.
 
 ## Un extra
 

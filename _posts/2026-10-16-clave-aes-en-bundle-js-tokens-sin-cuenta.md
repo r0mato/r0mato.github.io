@@ -53,7 +53,7 @@ Una clave AES-256 servida a cualquiera que abra la web.
 ## Para qué servía
 
 Una clave filtrada no vale nada por sí misma; vale lo que abre. Hay claves públicas por
-diseño —Firebase, pasarelas de pago, mapas— y reportarlas te gana un informativo. Así que
+diseño (Firebase, pasarelas de pago, mapas) y reportarlas te gana un informativo. Así que
 seguí la función.
 
 ```javascript
@@ -140,7 +140,7 @@ X-Authorization: <mi token fabricado>
 <figure>
   <img src="{{ '/assets/img/writeups/clave-aes-bundle-js/04-datos-de-otro.png' | relative_url }}"
        alt="Peticion con el token fabricado y, en el cuerpo, el nombre de otro empleado. La respuesta devuelve conversaciones cuyo userId es ese mismo empleado, y el buscador cuenta 300 coincidencias">
-  <figcaption>Basta con escribir el nombre de otro en el cuerpo. La respuesta trae sus conversaciones —el <code>userId</code> es el suyo, no el mío— y el buscador cuenta <strong>300</strong>. El usuario real va tapado; es una persona.</figcaption>
+  <figcaption>Basta con escribir el nombre de otro en el cuerpo. La respuesta trae sus conversaciones (el <code>userId</code> es el suyo, no el mío) y el buscador cuenta <strong>300</strong>. El usuario real va tapado; es una persona.</figcaption>
 </figure>
 
 El token no dice quién soy, y la API, en vez de deducirlo de él, me deja escribirlo yo en
@@ -167,9 +167,9 @@ servicio externo de pago. La reporté tachada, sin usarla.
 ## Impacto
 
 <div class="impact" markdown="1">
-Cualquiera con un navegador podía fabricarse un pase válido —la clave estaba en un fichero
-servido a internet— y, con él, **leer las conversaciones de cualquier empleado de la
-empresa** indicando su nombre de usuario en el cuerpo de la petición. Sin cuenta, sin
+Cualquiera con un navegador podía fabricarse un pase válido, porque la clave estaba en
+un fichero servido a internet, y con él **leer las conversaciones de cualquier empleado
+de la empresa** indicando su nombre de usuario en el cuerpo de la petición. Sin cuenta, sin
 contraseña y sin que nadie se lo concediera.
 
 No es una lectura de metadatos: son los mensajes completos, con sus adjuntos y los ficheros
